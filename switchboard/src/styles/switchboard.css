@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+  --sb-page: #ddd7c7;
+  --sb-paper: #f7f3e9;
+  --sb-ink: #161915;
+  --sb-muted: #706e64;
+  --sb-line: rgba(22, 25, 21, 0.18);
+  --sb-accent: #ef4f1f;
+  --sb-row-h: clamp(46px, 6.4vh, 64px);
+  --sb-font-sans: "Manrope Variable", "Avenir Next", "Segoe UI", sans-serif;
+  --sb-font-mono: "JetBrains Mono Variable", "SFMono-Regular", monospace;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-width: 320px;
+  background: var(--sb-page);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--sb-page);
+  color: var(--sb-ink);
+  font-family: var(--sb-font-sans);
+  font-weight: 500;
+  line-height: 1.4;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+::selection {
+  background: rgba(239, 79, 31, 0.22);
+  color: var(--sb-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 3px;
+}
+
+.sb-app {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(18px, 4vh, 42px) 16px;
+}
+
+.sb-shell {
+  width: min(620px, 100%);
+}
+
+.sb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sb-ink);
+}
+
+.sb-kicker {
+  margin: 0;
+  color: var(--sb-muted);
+  font-family: var(--sb-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.sb-title {
+  margin: 6px 0 0;
+  font-size: clamp(38px, 8vw, 72px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.sb-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--sb-font-mono);
+  white-space: nowrap;
+}
+
+.sb-count strong {
+  color: var(--sb-accent);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.sb-count span {
+  color: var(--sb-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.sb-rules {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  height: 7px;
+  margin-top: 12px;
+}
+
+.sb-rules span {
+  border-top: 1px solid var(--sb-line);
+}
+
+.sb-rules span[data-hot="true"] {
+  border-color: var(--sb-accent);
+  border-width: 2px;
+}
+
+.sb-grid {
+  border-top: 1px solid var(--sb-ink);
+}
+
+.sb-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 42px minmax(0, 1fr) 64px 52px;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--sb-row-h);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--sb-line);
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sb-row::after {
+  position: absolute;
+  inset: 0;
+  background: var(--sb-accent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-row[data-last="true"]::after {
+  animation: sb-flash 360ms ease-out;
+}
+
+.sb-row[data-on="true"] {
+  background: var(--sb-ink);
+  border-color: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+.sb-key {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--sb-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sb-code,
+.sb-state {
+  color: var(--sb-muted);
+  font-family: var(--sb-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.sb-row[data-on="true"] .sb-code,
+.sb-row[data-on="true"] .sb-state {
+  color: rgba(247, 243, 233, 0.66);
+}
+
+.sb-label {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sb-switch {
+  justify-self: end;
+  padding: 4px;
+}
+
+.sb-track {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 26px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.sb-lever {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.sb-row[data-on="true"] .sb-track {
+  border-color: var(--sb-accent);
+}
+
+.sb-row[data-on="true"] .sb-lever {
+  background: var(--sb-accent);
+  transform: translateX(28px);
+}
+
+.sb-state {
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.sb-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.sb-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--sb-ink);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.sb-actions button:hover {
+  background: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+.sb-actions button:last-child:hover {
+  background: var(--sb-accent);
+  border-color: var(--sb-accent);
+  color: var(--sb-paper);
+}
+
+kbd {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--sb-font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+}
+
+.sb-note {
+  margin: 14px 0 0;
+  color: var(--sb-muted);
+  font-family: var(--sb-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@keyframes sb-flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sb-row {
+    grid-template-columns: 28px 34px minmax(0, 1fr) 58px 44px;
+    gap: 6px;
+    padding: 0 2px;
+  }
+
+  .sb-label {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-row,
+  .sb-lever,
+  .sb-actions button {
+    transition-duration: 0.001ms;
+  }
+
+  .sb-row[data-last="true"]::after {
+    animation: none;
+  }
+}
