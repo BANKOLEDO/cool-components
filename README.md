@@ -13,6 +13,7 @@ paper and ink surfaces with one loud accent; states stay bold; no filler copy.
 | `command-palette` | Palette-as-app on black. Fuzzy match with per-character lighting, a live preview pane, Recent re-runs and a sleep-state dock. |
 | `tally-counter` | Four-wheel odometer counter. Digits roll direction-aware with carry, leading zeros rest dim, one loud press states the clicker. |
 | `switchboard` | Eight-line mechanical switchboard. Lines flip by click or number key, arm/reset sweep the bank, and live channels cut to orange. |
+| `meter-bar` | Segmented signal meter. Drag or scrub the level by keyboard, hold a decaying peak marker, and watch hot bands cross the limit. |
 
 ## Running a project
 
