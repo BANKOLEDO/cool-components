@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+:root {
+  --ds-page: #d6d4c7;
+  --ds-paper: #f7f4ea;
+  --ds-ink: #151815;
+  --ds-muted: #6f7168;
+  --ds-line: rgba(21, 24, 21, 0.2);
+  --ds-accent: #e94e1e;
+  --ds-face: clamp(240px, 48vh, 340px);
+  --ds-font-sans: "Manrope Variable", "Avenir Next", "Segoe UI", sans-serif;
+  --ds-font-mono: "JetBrains Mono Variable", "SFMono-Regular", monospace;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-width: 320px;
+  background: var(--ds-page);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ds-page);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-sans);
+  font-weight: 500;
+  line-height: 1.4;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+::selection {
+  background: rgba(233, 78, 30, 0.22);
+  color: var(--ds-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+
+.ds-app {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(18px, 4vh, 42px) 14px;
+}
+
+.ds-shell {
+  width: min(560px, 100%);
+}
+
+.ds-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+}
+
+.ds-kicker {
+  margin: 0;
+  color: var(--ds-muted);
+  font-family: var(--ds-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.ds-title {
+  margin: 6px 0 0;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.ds-count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-count strong {
+  color: var(--ds-accent);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ds-count span {
+  color: var(--ds-muted);
+  font-size: 12px;
+}
+
+.ds-panel {
+  display: grid;
+  justify-items: center;
+  padding: clamp(20px, 4vh, 32px) 16px 16px;
+  border: 1px solid var(--ds-ink);
+  background: var(--ds-paper);
+}
+
+.ds-dial {
+  position: relative;
+  width: var(--ds-face);
+  height: var(--ds-face);
+  border: 1px solid var(--ds-ink);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ds-dial[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.ds-dial::before {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--ds-line);
+  border-radius: 50%;
+  content: "";
+}
+
+.ds-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.ds-ticks span {
+  position: absolute;
+  inset: 0;
+}
+
+.ds-ticks i {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 1px;
+  height: 12px;
+  background: var(--ds-ink);
+  transform: translateX(-50%);
+}
+
+.ds-ticks span[data-active="true"] i {
+  width: 3px;
+  height: 18px;
+  background: var(--ds-accent);
+}
+
+.ds-pointer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.ds-pointer::before {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 4px;
+  height: 30%;
+  background: var(--ds-accent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.ds-dial[data-dragging="true"] .ds-pointer {
+  transition: none;
+}
+
+.ds-cap {
+  position: absolute;
+  inset: 35%;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  border: 1px solid var(--ds-ink);
+  border-radius: 50%;
+  background: var(--ds-paper);
+  text-align: center;
+}
+
+.ds-cap strong {
+  font-family: var(--ds-font-mono);
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ds-cap span {
+  color: var(--ds-muted);
+  font-family: var(--ds-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ds-readout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-ink);
+  font-family: var(--ds-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ds-readout span {
+  color: var(--ds-muted);
+}
+
+.ds-readout strong {
+  font-size: 14px;
+  text-align: center;
+}
+
+.ds-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.ds-steps button {
+  height: 42px;
+  border: 1px solid var(--ds-ink);
+  border-radius: 999px;
+  font-family: var(--ds-font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  transition:
+    background 130ms ease,
+    color 130ms ease;
+}
+
+.ds-steps button:hover {
+  background: var(--ds-ink);
+  color: var(--ds-paper);
+}
+
+.ds-steps button:last-child:hover {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.ds-legend {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.ds-legend button {
+  height: 34px;
+  border: 1px solid var(--ds-line);
+  font-family: var(--ds-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.ds-legend button:hover,
+.ds-legend button[data-active="true"] {
+  background: var(--ds-ink);
+  border-color: var(--ds-ink);
+  color: var(--ds-paper);
+}
+
+.ds-legend button[data-active="true"] {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.ds-hint {
+  margin: 16px 0 0;
+  color: var(--ds-muted);
+  font-family: var(--ds-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .ds-legend {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-pointer,
+  .ds-steps button,
+  .ds-legend button {
+    transition-duration: 0.001ms;
+  }
+}
