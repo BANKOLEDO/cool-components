@@ -16,6 +16,7 @@ paper and ink surfaces with one loud accent; states stay bold; no filler copy.
 | `meter-bar` | Segmented signal meter. Drag or scrub the level by keyboard, hold a decaying peak marker, and watch hot bands cross the limit. |
 | `sequence-pad` | Sixteen-step trigger grid. Toggle hits across four tracks, scrub tempo, run the playhead, and hear square-wave hits from the browser. |
 | `type-scale` | Modular type proof sheet. Tune base and ratio, edit the specimen, read every step on a baseline grid, and copy CSS tokens. |
+| `dial-select` | Twelve-detent rotary selector. Drag the dial or use the keyboard, read the selected channel on a hard instrument panel, and step through the detent strip. |
 
 ## Running a project
 
